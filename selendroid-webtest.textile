@@ -1,0 +1,80 @@
+package com.seleniummaster.mobiletest;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+import io.selendroid.client.SelendroidDriver;
+import io.selendroid.common.SelendroidCapabilities;
+import io.selendroid.standalone.SelendroidConfiguration;
+import io.selendroid.standalone.SelendroidLauncher;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
+public class MobileWebTest {
+  private SelendroidLauncher selendroidServer = null;
+  private WebDriver driver = null;
+
+  @Test
+  public void ShouldLogin() throws InterruptedException {
+      
+      driver.get("http://demo.mahara.org/index.php");
+      Thread.sleep(20000);
+    //clear username filed
+      driver.findElement(By.id("login_login_username")).clear();
+      //enter user name
+      driver.findElement(By.id("login_login_username")).sendKeys("admin");
+      //clear password
+      driver.findElement(By.id("login_login_password")).clear();
+      //enter password
+      driver.findElement(By.id("login_login_password")).sendKeys("Testing1");
+      //click on submit button
+      driver.findElement(By.id("login_submit")).click();
+      //assert the Dashboard link text
+      for (int second = 0;; second++) {
+        if (second >= 60) fail("timeout");
+        try { if (isElementPresent(By.linkText("Dashboard"))) break; } catch (Exception e) {}
+        Thread.sleep(1000);
+      }
+
+      assertEquals("Dashboard", driver.findElement(By.linkText("Dashboard")).getText());
+    }
+   
+  private boolean isElementPresent(By by) {
+      try {
+        driver.findElement(by);
+        return true;
+      } catch (NoSuchElementException e) {
+        return false;
+      }
+    }
+
+  @Before
+  public void startSelendroidServer() throws Exception {
+    if (selendroidServer != null) {
+    selendroidServer.stopSelendroid();
+   }
+    SelendroidConfiguration config = new SelendroidConfiguration();
+
+    selendroidServer = new SelendroidLauncher(config);
+    selendroidServer.launchSelendroid();
+
+    DesiredCapabilities caps = SelendroidCapabilities.android();
+
+    driver = new SelendroidDriver(caps);
+ // Thread.sleep(50000);
+  }
+
+  @After
+  public void stopSelendroidServer() {
+    if (driver != null) {
+      driver.quit();
+    }
+    if (selendroidServer != null) {
+      selendroidServer.stopSelendroid();
+    }
+  }
+}
