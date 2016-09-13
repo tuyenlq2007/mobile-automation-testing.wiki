@@ -1,3 +1,19 @@
+#####################
+#AVDManager: 
+
+Name: SampleTest
+
+Target: Android 4.2.2 - API Level...
+
+CPU: ARM (armeabi-v7a)
+
+########################
+
+Run test
+
+
+#########################
+
 package com.seleniummaster.mobiletest;
 
 import static org.junit.Assert.assertEquals;
