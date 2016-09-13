@@ -1,3 +1,30 @@
+#Appium setting
+
+Application Path: C:\Users\tuyen.lq\AppData\Local\Android\android-sdk\tools\selendroid-test-app-0.10.0.apk
+
+Package: io.selendroid.testapp
+
+Launch AVD: SampleTest
+
+PlatformName: Android
+
+AutomationName: Appium
+
+PlatformVersion: 4.2 Jelly
+
+DeviceName: SampleTest
+
+
+#####################
+#AVDManager: 
+
+Name: SampleTest
+
+Target: Android 4.2.2 - API Level...
+
+CPU: ARM (armeabi-v7a)
+
+#########################
 package appium.org;
 
 //used to verify if URL is malformed
