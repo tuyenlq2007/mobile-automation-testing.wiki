@@ -25,6 +25,13 @@ Target: Android 4.2.2 - API Level...
 CPU: ARM (armeabi-v7a)
 
 #########################
+
+Start Appium
+
+#########################
+
+Run Test
+
 package appium.org;
 
 //used to verify if URL is malformed
