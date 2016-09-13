@@ -59,7 +59,7 @@ public class MobileWebTest {
 	  driver.get("http://google.com");
 	  driver.findElement(By.id("lst-ib")).clear();
 	  driver.findElement(By.id("lst-ib")).sendKeys("admin");
-	  driver.findElement(By.name("btnK")).click();
+	  driver.findElement(By.name("btnG")).click();
 	  Thread.sleep(5000);
 	  
      // assertEquals("Dashboard", driver.findElement(By.linkText("Dashboard")).getText());
