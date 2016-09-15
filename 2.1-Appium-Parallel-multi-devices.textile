@@ -1,0 +1,71 @@
+package appium.org;
+
+//used to verify if URL is malformed
+import io.appium.java_client.android.AndroidDriver;
+
+import java.net.MalformedURLException;
+//library used to create URL for the Appium server
+import java.net.URL;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.remote.DesiredCapabilities;
+
+public class TestAppium1 {
+	private static AndroidDriver driver;
+
+	static void threadMessage(final String message) {
+		final String threadName = Thread.currentThread().getName();
+		System.out.format("%s: %s%n", threadName, message);
+	}
+
+	public static class MessageLoop implements Runnable {
+		String deviceName = new String();
+		String url = new String();
+
+		public MessageLoop(final String deviceName, final String url) {
+			// TODO Auto-generated constructor stub
+			this.deviceName = deviceName;
+			this.url = url;
+		}
+
+		@Override
+		public void run() {
+			final DesiredCapabilities capabilities = new DesiredCapabilities();
+			capabilities.setCapability("deviceName", this.deviceName);
+
+			// constructor to initialize driver object
+			try {
+				driver = new AndroidDriver(new URL(this.url), capabilities);
+			} catch (final MalformedURLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+			driver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
+
+			driver.findElement(By.id("my_text_fieldCD")).sendKeys("Tuyen");
+
+	/*
+	 		driver.findElement(
+					By.xpath("//android.widget.Button[@text='Show Progress Bar for a while']"))
+					.click();
+			driver.findElement(
+					By.xpath("// android.widget.CheckBox[@text='I accept adds']"))
+					.click();
+	*/
+			driver.quit();
+
+		}
+	}
+
+	public static void main(final String[] args) throws MalformedURLException,
+			InterruptedException {
+		final Thread t = new Thread(new MessageLoop("SampleTest", "http://127.0.0.1:4723/wd/hub"));
+		final Thread t1 = new Thread(new MessageLoop("Android","http://127.0.0.1:4725/wd/hub"));
+		t.start();
+		t1.start();
+		t.join();
+		t1.join();
+	}
+}
