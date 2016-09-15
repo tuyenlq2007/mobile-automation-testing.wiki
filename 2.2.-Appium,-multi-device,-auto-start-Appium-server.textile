@@ -1,0 +1,159 @@
+package appium.org;
+
+//used to verify if URL is malformed
+import io.appium.java_client.android.AndroidDriver;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+//library used to create URL for the Appium server
+import java.net.URL;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.commons.exec.CommandLine;
+import org.apache.commons.exec.DefaultExecuteResultHandler;
+import org.apache.commons.exec.DefaultExecutor;
+import org.apache.commons.exec.ExecuteException;
+import org.openqa.selenium.By;
+import org.openqa.selenium.remote.DesiredCapabilities;
+
+public class TestAppium1 {
+	private static AndroidDriver driver;
+
+	static void threadMessage(final String message) {
+		final String threadName = Thread.currentThread().getName();
+		System.out.format("%s: %s%n", threadName, message);
+	}
+
+	public static class AppiumServer {
+		String ip = new String();
+		String port = new String();
+
+		public AppiumServer(final String ip, final String port) {
+			// TODO Auto-generated constructor stub
+			this.port = port;
+			this.ip = ip;
+		}
+
+		public void startServer() {
+
+			CommandLine command = new CommandLine("cmd");
+			command.addArgument("/c");
+			command.addArgument("C:/PROGRA~2/Appium/node.exe");
+			command.addArgument("C:/PROGRA~2/Appium/node_modules/appium/bin/appium.js");
+			command.addArgument("--address", false);
+			command.addArgument(this.ip);
+			command.addArgument("--port", false);
+			command.addArgument(this.port);
+			command.addArgument("--full-reset", false);
+			DefaultExecuteResultHandler resultHandler = new DefaultExecuteResultHandler();
+			DefaultExecutor executor = new DefaultExecutor();
+			executor.setExitValue(1);
+			try {
+				executor.execute(command, resultHandler);
+				Thread.sleep(5000);
+				System.out.println("Appium server started.");
+			} catch (IOException e) {
+				e.printStackTrace();
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		}
+
+		public void stopServer() throws ExecuteException, IOException {
+			// Add different arguments In command line which requires to stop
+			// appium server.
+			CommandLine command = new CommandLine("cmd");
+			command.addArgument("/c");
+			command.addArgument("taskkill");
+			command.addArgument("/F");
+			command.addArgument("/IM");
+			command.addArgument("node.exe");
+			// Execute command line arguments to stop appium server.
+			DefaultExecuteResultHandler resultHandler = new DefaultExecuteResultHandler();
+			DefaultExecutor executor = new DefaultExecutor();
+			executor.setExitValue(1);
+			executor.execute(command, resultHandler);
+		}
+	}
+
+	public static class MessageLoop implements Runnable {
+		String deviceName = new String();
+		String url = new String();
+		String ip = new String();
+		String port = new String();
+		String app = new String();
+
+		public MessageLoop(final String app, final String deviceName,
+				final String url, final String ip, final String port) {
+			// TODO Auto-generated constructor stub
+			this.deviceName = deviceName;
+			this.url = url;
+			this.ip = ip;
+			this.port = port;
+			this.app = app;
+		}
+
+		@Override
+		public void run() {
+			AppiumServer appiumServer = new AppiumServer(this.ip, this.port);
+			appiumServer.startServer();
+			final DesiredCapabilities capabilities = new DesiredCapabilities();
+
+			File appDir = new File(
+					"C:/Users/tuyen.lq/AppData/Local/Android/android-sdk/tools/");
+			File app = new File(appDir, this.app);
+
+			capabilities.setCapability("avd", this.deviceName);
+			capabilities.setCapability("deviceName", this.deviceName);
+			capabilities.setCapability("device", "Android");
+			capabilities.setCapability("platformName", "Android");
+			capabilities.setCapability("app", app.getAbsolutePath());
+
+			// constructor to initialize driver object
+			try {
+				driver = new AndroidDriver(new URL(this.url), capabilities);
+			} catch (final MalformedURLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+			driver.manage().timeouts().implicitlyWait(15, TimeUnit.SECONDS);
+
+			driver.findElement(By.id("my_text_fieldCD")).sendKeys("Tuyen");
+
+			/*driver.findElement(
+					By.xpath("//android.widget.Button[@text='Show Progress Bar for a while']"))
+					.click();
+			driver.findElement(
+					By.xpath("// android.widget.CheckBox[@text='I accept adds']"))
+					.click();*/
+
+			driver.quit();
+
+			try {
+				appiumServer.stopServer();
+			} catch (ExecuteException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+	}
+
+	public static void main(final String[] args) throws MalformedURLException,
+			InterruptedException {
+		final Thread t = new Thread(new MessageLoop(
+				"selendroid-test-app-0.10.0.apk", "SampleTest",
+				"http://127.0.0.1:4723/wd/hub", "127.0.0.1", "4723"));
+		final Thread t1 = new Thread(new MessageLoop(
+				"selendroid-test-app-0.10.0.1.apk", "Android",
+				"http://127.0.0.1:4725/wd/hub", "127.0.0.1", "4725"));
+		t.start();
+		t1.start();
+		t.join();
+		t1.join();
+	}
+}
