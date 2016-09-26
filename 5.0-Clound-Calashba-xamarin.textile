@@ -2,3 +2,24 @@ https://testcloud.xamarin.com/terms
 
 tuyen.lq@cosatech-vn.com
 Soft@2010@soft
+
+
+
+https://developer.xamarin.com/guides/testcloud/calabash/configuring/windows/
+
+https://testcloud.xamarin.com/
+
+gem install calabash-cucumber
+
+gem install calabash-android
+
+gem install xamarin-test-cloud
+
+upload app:
+
+test-cloud submit yourAppFile.apk 722fe547b3de58cfc25eda58c8231efb --devices f7000c0e --series "master" --locale "en_US" --user tuyen.lq@cosatech-vn.com
+
+test-cloud submit selendroid-test-app-0.10.0.apk 722fe547b3de58cfc25eda58c8231efb --devices f7000c0e --series "master" --locale "en_US" --user tuyen.lq@cosatech-vn.com
+
+
+
