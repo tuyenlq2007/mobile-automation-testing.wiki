@@ -1,0 +1,12 @@
+https://testobject.com/
+
+Account: tuyenlq/soft2010
+
+Upload App: 
+
+Choose free device
+
+Start Eclipse
+
+Run
+
