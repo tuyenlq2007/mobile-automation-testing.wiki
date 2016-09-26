@@ -1,0 +1,17 @@
+Download mobile app and import to eclipse
+
+Goto Clound soasta resources download MakeAppTouchTestable
+
+Fix Builder
+
+Open Eclipse, install Android Tools > Add Support Library
+
+Compile and add app to clound
+
+cd D:\MakeAppTouchTestable
+
+d:
+
+java -jar MakeAppTouchTestable.jar -project d:\droidfishchess_android-master -url https://touchtestlite.soasta.com/concerto -username tuyenlq2007@gmail.com -password soft2010
+
+
