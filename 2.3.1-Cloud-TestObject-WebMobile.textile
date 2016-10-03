@@ -33,7 +33,7 @@ var config = {
     path: '/api/appium/wd/hub',
     capabilities: [{
       testobject_api_key: '6DDAF3506EE249F19BC1923440A36FAC',
-      testobject_app_id: '2',
+      //testobject_app_id: '2',
       testobject_device: 'LG_Nexus_4_E960_real',
       //testobject_appium_version: process.env.TESTOBJECT_APPIUM_VERSION,
       browserName: 'Chrome'
