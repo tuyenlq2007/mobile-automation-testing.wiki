@@ -182,10 +182,10 @@ java -jar selendroid-standalone-0.15.0-with-dependencies.jar -port  5555
 
 http://localhost:4444/wd/hub/status
 
-
+<pre><code>
 {"status":0,"value":{"supportedApps":[{"appId":"io.selendroid.androiddriver:0.15.0","mainActivity":"io.selendroid.androiddriver.WebViewActivity","basePackage":"io.selendroid.androiddriver"}],"os":{"arch":"amd64","name":"Windows 7","version":"6.1"},"build":{"browserName":"selendroid","version":"0.15.0"},"supportedDevices":[]}}
 
- 
+ </pre></code>
  
 Testdroid
 ctylinhtoan@gmail.com
@@ -199,6 +199,9 @@ Java -version
 I fixed this issue and am updating this in case someone else runs into this.
 All I had to do was add "%SystemRoot%\system32" for Path underneath my system variables. That fixed the problem.
 Code success
+
+<pre><code>
+
 package appium.org;
 
 //used to verify if URL is malformed
@@ -286,6 +289,7 @@ public class TestBrowser {
 	}
 }
 
+</pre></code>
 ######################################################################
 XPATH IS STABLE
  
@@ -298,6 +302,8 @@ adb install ChromePublic.apk
 adb install ContentShell.apk
 
 Dung browser, khong dung app
+
+<pre><code>
 
 package appium.org;
 
@@ -342,6 +348,8 @@ public class TestBrowser {
 
 	}
 }
+
+</pre></code>
 
 Sample
 https://blog.codecentric.de/en/2014/05/android-ui-testing-appium/
