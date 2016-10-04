@@ -10,7 +10,7 @@ Start Eclipse
 
 Run below code
 
-
+<pre><code>
 package appium.org;
 
 import io.appium.java_client.android.AndroidDriver;
@@ -45,4 +45,4 @@ public class TestObject {
 	}
 }
 
-
+</pre></code>
