@@ -32,6 +32,8 @@ Start Appium
 
 Run Test
 
+<pre><code>
+
 package appium.org;
 
 //used to verify if URL is malformed
@@ -68,3 +70,5 @@ public class TestAppium1 {
 
 	}
 }
+
+</pre></code>
