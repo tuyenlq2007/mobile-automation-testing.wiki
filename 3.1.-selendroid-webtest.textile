@@ -13,7 +13,7 @@ Run test
 
 
 #########################
-
+<pre><code>
 package com.seleniummaster.mobiletest;
 
 import static org.junit.Assert.assertEquals;
@@ -100,3 +100,4 @@ public class MobileWebTest {
     }
   }
 }
+</pre></code>
