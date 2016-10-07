@@ -1,7 +1,7 @@
 https://testcloud.xamarin.com/terms
 
 tuyen.lq@cosatech-vn.com
-Soft@2010@soft
+Soft@2010ABCD
 
 
 
