@@ -1,0 +1,9 @@
+Run on cloud
+cd C:\Ruby23-x64\calashba
+test-cloud submit selendroid-test-app-0.10.0.apk 722fe547b3de58cfc25eda58c8231efb --devices e5900bf4 --series "master" --locale "en_US" --user tuyen.lq@cosatech-vn.com
+
+View results
+https://testcloud.xamarin.com/terms
+
+tuyen.lq@cosatech-vn.com
+Soft@2010ABCD
