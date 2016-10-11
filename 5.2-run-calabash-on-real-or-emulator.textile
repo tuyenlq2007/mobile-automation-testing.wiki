@@ -1,0 +1,18 @@
+Calabash reference
+https://github.com/calabash/calabash-android/blob/master/ruby-gem/lib/calabash-android/steps/press_button_steps.rb
+
+Install apk and view webview
+cd C:\Users\tuyen.lq\AppData\Local\Android\sdk\tools
+adb install selendroid-test-app-0.10.0.apk
+
+Code:
+<pre><code><pre><code>
+Feature: my_first.feature
+
+  Scenario: As a valid user I can log into my app    
+	Then I enter "Tuyen" as "my_text_fieldCD"
+</code></pre></code></pre>
+
+Run calabash
+cd C:\Ruby23-x64\calashba
+calabash-android run selendroid-test-app-0.10.0.apk --format html --out reports.html
