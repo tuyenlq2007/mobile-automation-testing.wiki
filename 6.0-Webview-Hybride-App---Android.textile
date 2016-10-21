@@ -1,1 +1,70 @@
 http://www.qaautomationsimplified.com/android/android-automation-how-to-inspect-webviews-and-get-locators/
+
+
+Calabash hybrid reference
+https://github.com/calabash/calabash-ios/wiki/06-WebView-Support#xpath-api
+
+Install hybrid app
+cd C:\Users\tuyen.lq\AppData\Local\Android\sdk\tools
+adb install HybridApp_v1.0_apkpure.com.apk
+Webview check app
+chrome://inspect/#devices
+
+hybrid app: sample
+
+
+Create clabash folder
+cd C:\Ruby23-x64\calashba_hybrid
+calabash-android gen
+
+Create keystore
+	cd C:\Program Files\Java\jdk1.8.0_91\bin
+	keytool -genkey -v -keystore C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore -alias alias_name -keyalg RSA -keysize 2048 -validity 10000
+	enter pass:
+	soft2010
+cd C:\Ruby23-x64\calashba_hybrid
+	calabash-android setup
+	Please enter keystore location
+	C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore
+	Please enter password
+	soft2010
+	Please enter alias
+	alias_name
+	calabash-android setup HybridApp_v1.0_apkpure.com.apk
+	Please enter keystore location
+	C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore
+	Please enter password
+	soft2010
+	Please enter alias
+	alias_name
+	calabash-android resign HybridApp_v1.0_apkpure.com.apk
+	calabash-android build HybridApp_v1.0_apkpure.com.apk
+	
+
+	
+Run calabash
+cd C:\Ruby23-x64\calashba_hybrid
+calabash-android run HybridApp_v1.0_apkpure.com.apk --format html --out reports.html
+
+Code:
+#my_first.feature
+Feature: Login feature
+
+  Scenario: As a valid user I can log into my app
+    When try "Login"
+
+#calabash_steps.rb
+#require 'calabash-android/calabash_steps'
+When /^try "([^\"]*)"$/ do |text|
+#Entering text/click
+  page(WebViewApp::WKWebView).await
+  qstr = ("WKWebView xpath:'//div[contains(@class,\"u01msearch\")]'")
+  
+  wait_for { !query(qstr).empty? }
+
+  touch(qstr)
+  query("webView xpath:'//div[contains(@class,\"u01msearch\")]'").click
+  #wait_for_keyboard
+
+  #keyboard_enter_text("launisch@example.com")
+end
