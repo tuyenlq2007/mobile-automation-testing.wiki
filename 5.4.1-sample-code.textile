@@ -1,0 +1,18 @@
+<pre><code><pre><code>
+
+#calabash_steps.rb
+When /^try "([^\"]*)"$/ do |text|
+#Entering text/click
+  sleep(30)
+  qstr = "webView xpath:'//div[contains(@class,\"u01msearch\")]'"
+  wait_for { !query(qstr).empty? }
+  touch(qstr)  
+  
+  sleep(30)
+  enter = "webView xpath:'//div[contains(@class,\"u01msearch u01active\")]'"
+  wait_for { !query(enter).empty? }
+  keyboard_enter_text("launisch@example.com")
+  sleep(30)
+end
+
+</code></pre></code></pre>
