@@ -1,9 +1,51 @@
 Calabash reference
 https://github.com/calabash/calabash-android/blob/master/ruby-gem/lib/calabash-android/steps/press_button_steps.rb
 
-Install apk and view webview
+
+
+Install apk 
 cd C:\Users\tuyen.lq\AppData\Local\Android\sdk\tools
 adb install selendroid-test-app-0.10.0.apk
+
+#Install android sdk:
+http://spring.io/guides/gs/android/
+set ANDROID_HOME=C:\Users\tuyen.lq\AppData\Local\Android\sdk
+set PATH=%PATH%;%ANDROID_HOME%\tools;%ANDROID_HOME%\platform-tools
+gem install calabash-cucumber
+gem install calabash-android
+gem install xamarin-test-cloud
+https://testcloud.xamarin.com/
+create new test
+
+Create a folder which you want to use for your Calabash project.
+In the terminal, navigate to the folder
+create feature
+	calabash-android gen
+and run
+	Create keystore
+	cd C:\Program Files\Java\jdk1.8.0_91\bin
+	keytool -genkey -v -keystore C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore -alias alias_name -keyalg RSA -keysize 2048 -validity 10000
+	enter pass:
+	soft2010
+	
+	cd C:\Ruby23-x64\calashba
+	calabash-android setup
+	Please enter keystore location
+	C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore
+	Please enter password
+	soft2010
+	Please enter alias
+	alias_name
+	calabash-android setup selendroid-test-app-0.10.0.apk
+	Please enter keystore location
+	C:\Users\tuyen.lq\AppData\Local\Android\sdk\ja.android\debug.keystore
+	Please enter password
+	soft2010
+	Please enter alias
+	alias_name
+	calabash-android resign selendroid-test-app-0.10.0.apk -v
+	calabash-android build selendroid-test-app-0.10.0.apk
+	test-cloud submit selendroid-test-app-0.10.0.apk 722fe547b3de58cfc25eda58c8231efb --devices e5900bf4 --series "master" --locale "en_US" --user tuyen.lq@cosatech-vn.com
 
 Code:
 <pre><code>
