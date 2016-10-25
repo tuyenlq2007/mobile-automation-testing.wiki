@@ -9,9 +9,22 @@ When /^try "([^\"]*)"$/ do |text|
   touch(qstr)  
   
   sleep(30)
-  enter = "webView xpath:'//div[contains(@class,\"u01msearch u01active\")]'"
-  wait_for { !query(enter).empty? }
-  keyboard_enter_text("launisch@example.com")
+ sleep 40.1
+sleep 7.4
+sleep 7.4
+enter = "webview css:'*'  id:'txtSearch' class:'textcnt autoclear ui-autocomplete-input' textContent:'' value:'Search' nodeName:'INPUT'"
+touch(enter)
+sleep 5.3
+sleep 11.4
+sleep 11.5
+enter_text(enter,"launisch@example.com")
+sleep 4.4
+sleep 10.9
+sleep 10.9
+touch("webview css:'*'  id:'' class:'u01searchbttn' textContent:'' value:'Submit Search' nodeName:'INPUT'")
+sleep 6.2
+sleep 6.8
+sleep 6.8
   sleep(30)
 end
 
