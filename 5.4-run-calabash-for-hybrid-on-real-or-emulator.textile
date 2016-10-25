@@ -1,4 +1,10 @@
 
+
+http://roadtoautomation.blogspot.com/2013/12/road-to-identifying-elements-using.html
+
+https://github.com/calabash/calabash-ios/wiki/06-WebView-Support
+calabash-android console HybridApp_v1.0_apkpure.com.apk
+
 Calabash hybrid reference
 https://github.com/calabash/calabash-ios/wiki/06-WebView-Support#xpath-api
 
