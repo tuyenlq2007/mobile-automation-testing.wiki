@@ -1,0 +1,19 @@
+<pre><code><pre><code>
+
+start_test_server_in_background
+sleep 9.8
+sleep 9.8
+touch("webview css:'*'  id:'' class:'' textContent:'MENU' nodeName:'A' href:'https://www.oracle.com/index.html#menu'")
+sleep 7.9
+sleep 6.0
+sleep 7.3
+sleep 8.8
+sleep 8.8
+touch("webview css:'*'  id:'' class:'menu-ocom menu-multicol' textContent:'Country' nodeName:'A' href:'https://www.oracle.com/us/corporate/region/index.html'")
+sleep 19.0
+sleep 2.9
+sleep 2.9
+touch("webview css:'*'  id:'' class:'' textContent:'Africa Operation' nodeName:'A' href:'http://www.oracle.com/ao/index.html'")
+
+
+</code></pre></code></pre>
